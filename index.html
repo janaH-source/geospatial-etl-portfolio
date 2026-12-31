@@ -1,98 +1,294 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>Geospatial ETL Portfolio</title>
-
-<style>
-body {
-  font-family: Arial, sans-serif;
-  background-color: #eef3f8;
-  padding: 20px;
-  color: #243247;
-}
-
-header {
-  background-color: #17365d;
-  color: white;
-  padding: 30px;
-  text-align: center;
-  border-radius: 10px;
-}
-
-.project {
-  background-color: white;
-  padding: 20px;
-  margin-top: 20px;
-  border-radius: 10px;
-}
-
-a {
-  display: inline-block;
-  background-color: #1769aa;
-  color: white;
-  padding: 12px;
-  text-decoration: none;
-  border-radius: 6px;
-}
-</style>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Janalle Hymon's geospatial development portfolio featuring interactive maps, browser-based ETL, GeoJSON, and GIS data analysis.">
+  <meta name="theme-color" content="#10283f">
+  <title>Janalle Hymon | Geospatial Developer & GIS Data Analyst</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #10283f;
+      --navy-2: #183b57;
+      --ink: #172b3a;
+      --muted: #526575;
+      --paper: #f4f7fa;
+      --card: #ffffff;
+      --line: #dce5eb;
+      --blue: #1769aa;
+      --blue-soft: #e8f2fa;
+      --green: #26735c;
+      --radius: 18px;
+      --shadow: 0 12px 34px rgba(16, 40, 63, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: var(--blue); }
+    a:focus-visible, button:focus-visible, iframe:focus-visible {
+      outline: 3px solid #f0b429;
+      outline-offset: 3px;
+    }
+    .skip-link {
+      position: absolute; left: -9999px; top: 8px; z-index: 20;
+      background: white; color: var(--navy); padding: 10px 14px; border-radius: 8px;
+    }
+    .skip-link:focus { left: 8px; }
+    .shell { width: min(1120px, calc(100% - 36px)); margin: 0 auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(16, 40, 63, .96); color: white;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(12px);
+    }
+    .nav {
+      min-height: 64px; display: flex; align-items: center;
+      justify-content: space-between; gap: 20px; flex-wrap: wrap;
+    }
+    .brand { color: white; font-weight: 750; text-decoration: none; letter-spacing: .01em; }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .nav-links a { color: #e4eef5; text-decoration: none; font-size: .92rem; }
+    .nav-links a:hover { color: white; text-decoration: underline; }
+    .hero {
+      background: linear-gradient(125deg, var(--navy), var(--navy-2));
+      color: white; padding: 88px 0 78px;
+    }
+    .eyebrow {
+      color: #a9d5f2; text-transform: uppercase; letter-spacing: .13em;
+      font-size: .78rem; font-weight: 750;
+    }
+    h1 { margin: 12px 0 8px; font-size: clamp(2.5rem, 7vw, 4.8rem); line-height: 1.04; letter-spacing: -.045em; }
+    .hero h2 { max-width: 760px; margin: 18px 0 10px; font-size: clamp(1.25rem, 3vw, 1.8rem); line-height: 1.3; font-weight: 550; }
+    .hero p { max-width: 720px; color: #d7e4ee; margin: 12px 0; }
+    .location { font-size: .95rem; color: #c3d6e4 !important; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: 10px 17px; border-radius: 10px;
+      background: #fff; color: var(--navy); text-decoration: none; font-weight: 700;
+      border: 1px solid white;
+    }
+    .button.secondary { background: transparent; color: white; border-color: #8ba8bd; }
+    main { padding: 46px 0 70px; }
+    section { scroll-margin-top: 84px; margin: 0 0 54px; }
+    .section-kicker { color: var(--blue); font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    h2.section-title { margin: 5px 0 16px; color: var(--navy); font-size: clamp(1.8rem, 4vw, 2.45rem); line-height: 1.2; letter-spacing: -.025em; }
+    .intro { max-width: 850px; color: var(--muted); font-size: 1.06rem; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .project {
+      min-width: 0; overflow: hidden; background: var(--card);
+      border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    .preview-wrap { position: relative; background: #dce8ef; border-bottom: 1px solid var(--line); }
+    .preview-label {
+      position: absolute; z-index: 2; left: 12px; top: 12px;
+      background: rgba(16,40,63,.9); color: white; border-radius: 7px;
+      padding: 4px 9px; font-size: .72rem; font-weight: 750; letter-spacing: .04em;
+    }
+    .preview {
+      display: block; width: 100%; height: 285px; border: 0; background: #e8eef2;
+    }
+    .project-body { padding: 22px; }
+    .project h3 { color: var(--navy); margin: 0 0 8px; font-size: 1.35rem; line-height: 1.25; }
+    .project p { color: var(--muted); margin: 9px 0; }
+    .project h4 { margin: 17px 0 5px; color: var(--navy); font-size: .9rem; }
+    .project ul { padding-left: 20px; margin: 6px 0; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0; }
+    .tag { display: inline-block; padding: 4px 9px; border-radius: 999px; background: var(--blue-soft); color: #174d73; font-size: .77rem; font-weight: 700; }
+    .project-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .project-links a { font-weight: 750; text-decoration: none; }
+    .project-links a:hover { text-decoration: underline; }
+    .note { padding: 16px 18px; background: #edf4f8; border-left: 4px solid var(--blue); border-radius: 8px; color: var(--muted); }
+    .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+    .step, .skill-panel, .contact-panel {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px;
+    }
+    .step-number { color: var(--blue); font-size: .8rem; font-weight: 850; letter-spacing: .1em; }
+    .step h3 { color: var(--navy); margin: 6px 0; font-size: 1.08rem; }
+    .step p, .skill-panel p, .contact-panel p { color: var(--muted); margin: 6px 0 0; }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .skill-panel h3 { color: var(--navy); margin: 0; font-size: 1rem; }
+    .skill-panel p { font-size: .92rem; }
+    .contact-panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+    .contact-panel strong { color: var(--navy); }
+    footer { padding: 24px 0 34px; color: #687b89; border-top: 1px solid var(--line); font-size: .88rem; }
+    @media (max-width: 760px) {
+      .nav { padding: 12px 0; align-items: flex-start; }
+      .nav-links { gap: 10px 14px; }
+      .hero { padding: 62px 0 56px; }
+      .project-grid, .steps, .skills-grid { grid-template-columns: 1fr; }
+      .preview { height: 260px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
-
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="shell nav">
+      <a class="brand" href="#top">Janalle Hymon</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#development">Development</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-<header>
-<h1>🌍 Geospatial ETL Portfolio</h1>
-<p>Data Engineering | GIS | Interactive Maps</p>
-</header>
+  <div id="top" class="hero">
+    <div class="shell">
+      <div class="eyebrow">Geospatial Developer · GIS &amp; Data Analyst</div>
+      <h1>Janalle Hymon</h1>
+      <h2>Building clear, interactive experiences from complex geographic data.</h2>
+      <p>JavaScript mapping, browser-based data workflows, and practical GIS research—presented through working projects.</p>
+      <p class="location">Philadelphia, PA · Open to remote opportunities</p>
+      <div class="actions">
+        <a class="button" href="#projects">Explore projects</a>
+        <a class="button secondary" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </div>
 
-<div class="project">
+  <main id="main" class="shell">
+    <section id="about">
+      <div class="section-kicker">01 / Profile</div>
+      <h2 class="section-title">About Me</h2>
+      <p class="intro">I am a geospatial developer and GIS &amp; data analyst focused on making location-based information useful and accessible. My work spans JavaScript, GIS, interactive mapping, GeoJSON, API integration, and browser-based extract, transform, and load (ETL) approaches. I also bring independent property research experience, connecting geographic context with practical questions about places and data. I value readable implementations, transparent data sourcing, and interfaces that help people explore spatial information with confidence.</p>
+    </section>
 
-<h2>🌎 Global Earthquake ETL Map</h2>
+    <section id="projects">
+      <div class="section-kicker">02 / Selected work</div>
+      <h2 class="section-title">Geospatial Projects</h2>
+      <p class="intro">Explore the live applications and their source code. The previews below load the actual published maps; project descriptions are based on the current repository implementations.</p>
 
-<p>
-Explore global earthquake activity through
-interactive geographic visualization.
-</p>
+      <div class="project-grid">
+        <article class="project">
+          <div class="preview-wrap">
+            <span class="preview-label">LIVE MAP PREVIEW</span>
+            <iframe class="preview" src="https://janah-source.github.io/global-earthquake-etl-map/" title="Live preview of the Global Earthquake ETL Map" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <div class="project-body">
+            <h3>Global Earthquake ETL Map</h3>
+            <p>Fetches live USGS earthquake summary data, validates records in the browser, and displays events on an interactive Leaflet map.</p>
+            <div class="tags"><span class="tag">JavaScript</span><span class="tag">Leaflet</span><span class="tag">USGS GeoJSON</span><span class="tag">Fetch API</span></div>
+            <h4>What I implemented</h4>
+            <ul>
+              <li>Retrieves selectable USGS feeds: past day, past week M2.5+, and past month M4.5+.</li>
+              <li>Checks event type, numeric magnitude, coordinate/depth validity, geographic bounds, and duplicate event IDs.</li>
+              <li>Displays magnitude-scaled circle markers colored by depth, with event popups and Raw, Loaded, and Dropped counts.</li>
+              <li>Includes refresh, feed selection, request-status messaging, and error handling.</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://janah-source.github.io/global-earthquake-etl-map/" target="_blank" rel="noopener noreferrer">Live application ↗</a>
+              <a href="https://github.com/janaH-source/global-earthquake-etl-map" target="_blank" rel="noopener noreferrer">Source code ↗</a>
+            </div>
+          </div>
+        </article>
 
-<a href="https://janah-source.github.io/global-earthquake-etl-map/">
-View Live Earthquake Map
-</a>
+        <article class="project">
+          <div class="preview-wrap">
+            <span class="preview-label">LIVE MAP PREVIEW</span>
+            <iframe class="preview" src="https://janah-source.github.io/parks-transit-etl-map/" title="Live preview of the Parks and Transit ETL Map" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <div class="project-body">
+            <h3>Parks &amp; Public Transit ETL Map</h3>
+            <p>Uses OpenStreetMap data retrieved through Overpass API and transforms park and transit features into GeoJSON layers for MapLibre GL JS.</p>
+            <div class="tags"><span class="tag">JavaScript</span><span class="tag">MapLibre GL JS</span><span class="tag">Overpass API</span><span class="tag">GeoJSON</span></div>
+            <h4>What I implemented</h4>
+            <ul>
+              <li>Builds an Overpass query around a Chicago map center with a 1,500-meter search radius.</li>
+              <li>Converts park-way geometry into polygon features and bus-stop/rail-station nodes into point features.</li>
+              <li>Creates separate park, bus, and rail map layers with visibility checkboxes and click popups.</li>
+              <li>Reports the number of park, bus-stop, and station features returned by the query.</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://janah-source.github.io/parks-transit-etl-map/" target="_blank" rel="noopener noreferrer">Live application ↗</a>
+              <a href="https://github.com/janaH-source/parks-transit-etl-map" target="_blank" rel="noopener noreferrer">Source code ↗</a>
+            </div>
+          </div>
+        </article>
 
-</div>
+        <article class="project">
+          <div class="preview-wrap">
+            <span class="preview-label">LIVE MAP PREVIEW</span>
+            <iframe class="preview" src="https://janah-source.github.io/neighborhood-choropleth-etl-map/" title="Live preview of the Chicago Population Choropleth Map" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <div class="project-body">
+            <h3>Chicago Population Choropleth</h3>
+            <p>Combines Chicago community-area boundaries with ACS 2023 population records to create an interactive population map.</p>
+            <div class="tags"><span class="tag">JavaScript</span><span class="tag">MapLibre GL JS</span><span class="tag">Chicago Data Portal</span><span class="tag">GeoJSON</span></div>
+            <h4>What I implemented</h4>
+            <ul>
+              <li>Retrieves boundary GeoJSON and population records from two City of Chicago data endpoints in parallel.</li>
+              <li>Normalizes community-area names and joins population values to matching geographic features.</li>
+              <li>Counts matched areas, assigns a null value where no population match is found, and builds a four-color graduated fill.</li>
+              <li>Displays a map legend, community boundaries, automatic map bounds, and click popups with population values.</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://janah-source.github.io/neighborhood-choropleth-etl-map/" target="_blank" rel="noopener noreferrer">Live application ↗</a>
+              <a href="https://github.com/janaH-source/neighborhood-choropleth-etl-map" target="_blank" rel="noopener noreferrer">Source code ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
 
-<div class="project">
+    <section id="development">
+      <div class="section-kicker">03 / Engineering approach</div>
+      <h2 class="section-title">Development &amp; Deployment</h2>
+      <p class="intro">My browser-based geospatial projects demonstrate a practical data workflow: retrieve source data, transform it into map-ready features, check the data used by the application, and render interactive layers.</p>
+      <div class="steps">
+        <div class="step"><div class="step-number">01</div><h3>Extract</h3><p>Request geographic and attribute data from public endpoints such as USGS GeoJSON, Overpass API, and the City of Chicago Data Portal.</p></div>
+        <div class="step"><div class="step-number">02</div><h3>Transform</h3><p>Convert source coordinates and records into GeoJSON features, normalize join keys, and prepare attributes for map layers.</p></div>
+        <div class="step"><div class="step-number">03</div><h3>Validate</h3><p>Apply the checks implemented in each project, such as numeric and coordinate checks, duplicate event-ID checks, or matched-area counts.</p></div>
+        <div class="step"><div class="step-number">04</div><h3>Visualize &amp; host</h3><p>Render interactive layers with Leaflet or MapLibre GL JS. The live applications are hosted as static sites on GitHub Pages.</p></div>
+      </div>
+      <p class="note" style="margin-top:18px"><strong>Deployment note:</strong> The repositories currently contain static application files and do not include a custom <code>.github/workflows</code> deployment file. GitHub Pages hosting is documented here; a custom GitHub Actions workflow is not claimed.</p>
+    </section>
 
-<h2>🌳 Parks & Transit ETL Map</h2>
+    <section id="skills">
+      <div class="section-kicker">04 / Toolkit</div>
+      <h2 class="section-title">Technical Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-panel"><h3>Front-end development</h3><p>JavaScript (ES6+), HTML5, CSS3, responsive page structure, browser Fetch API, and JSON.</p></div>
+        <div class="skill-panel"><h3>Web mapping</h3><p>Leaflet, MapLibre GL JS, interactive layers, markers, polygons, popups, legends, and map controls.</p></div>
+        <div class="skill-panel"><h3>Geospatial data</h3><p>GeoJSON, geographic coordinates, feature properties, polygon and point features, and spatial visualization.</p></div>
+        <div class="skill-panel"><h3>APIs &amp; ETL</h3><p>USGS GeoJSON feeds, Overpass API, public open-data endpoints, data retrieval, transformation, and project-specific validation.</p></div>
+        <div class="skill-panel"><h3>Development tools</h3><p>Git, GitHub repositories, GitHub Pages, browser developer tools, and static web deployment.</p></div>
+        <div class="skill-panel"><h3>GIS &amp; property research</h3><p>Parcel research, zoning and land-use review, preliminary flood and wetlands screening, and source documentation.</p></div>
+      </div>
+    </section>
 
-<p>
-Explore parks and public transit through
-interactive mapping.
-</p>
+    <section id="contact">
+      <div class="section-kicker">05 / Connect</div>
+      <h2 class="section-title">Let's Connect</h2>
+      <div class="contact-panel">
+        <div>
+          <strong>Interested in geospatial development, interactive mapping, or GIS data analysis?</strong>
+          <p>Contact me about remote opportunities and project collaborations.</p>
+        </div>
+        <div class="actions" style="margin:0">
+          <a class="button" href="mailto:landintelligencegis@gmail.com">Email me</a>
+          <a class="button secondary" style="background:var(--navy);color:white;border-color:var(--navy)" href="https://github.com/janaH-source" target="_blank" rel="noopener noreferrer">GitHub profile</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-<a href="https://janah-source.github.io/parks-transit-etl-map/">
-View Live Parks & Transit Map
-</a>
-
-</div>
-
-<div class="project">
-
-<h2>🗺️ Neighborhood Choropleth ETL Map</h2>
-
-<p>
-Explore neighborhood geographic patterns
-through interactive choropleth mapping.
-</p>
-
-<a href="https://janah-source.github.io/neighborhood-choropleth-etl-map/">
-View Live Neighborhood Map
-</a>
-
-</div>
-
+  <footer>
+    <div class="shell">© <span id="year">2026</span> Janalle Hymon · Geospatial Developer · Philadelphia, PA / Remote</div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
