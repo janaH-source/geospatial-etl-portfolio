@@ -1,6 +1,6 @@
-# Janalle Hymon — Geospatial Developer Portfolio
+# Janalle Hymon — Front-End Developer Portfolio
 
-**Frontend Developer · Web Developer · Geospatial Developer**
+**Front-End Developer | Web Mapping & Geospatial Applications**
 Philadelphia, PA · Open to remote opportunities
 
 Portfolio: https://janah-source.github.io/geospatial-etl-portfolio/
