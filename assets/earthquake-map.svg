@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
+  <title id="title">Global earthquake map project preview</title>
+  <desc id="desc">Illustrative map interface showing earthquake feed controls, a global map, and magnitude markers.</desc>
+  <defs>
+    <linearGradient id="sea" x2="0" y2="1">
+      <stop stop-color="#dceaf0"/>
+      <stop offset="1" stop-color="#bfd4dc"/>
+    </linearGradient>
+    <pattern id="grid" width="80" height="54" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0V54" fill="none" stroke="#a8c3cc" stroke-width="1"/>
+    </pattern>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#10283f" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <rect width="960" height="600" fill="#f7f9fa"/>
+  <rect x="0" y="0" width="960" height="68" fill="#10283f"/>
+  <circle cx="34" cy="34" r="13" fill="#f0b45c"/>
+  <path d="M34 17 28 33h9l-6 18 16-23h-9l6-11z" fill="#10283f"/>
+  <text x="61" y="31" fill="#fff" font-family="system-ui,sans-serif" font-size="21" font-weight="700">Global Earthquake ETL &amp; Map</text>
+  <text x="61" y="51" fill="#b9d1df" font-family="system-ui,sans-serif" font-size="12">USGS feed · browser validation · interactive map</text>
+  <rect x="709" y="18" width="165" height="32" rx="7" fill="#fff"/>
+  <text x="723" y="39" fill="#263a48" font-family="system-ui,sans-serif" font-size="12">Past week · M2.5+</text>
+  <rect x="884" y="18" width="58" height="32" rx="7" fill="#26735c"/>
+  <text x="899" y="39" fill="#fff" font-family="system-ui,sans-serif" font-size="12" font-weight="700">Refresh</text>
+  <rect x="0" y="68" width="960" height="460" fill="url(#sea)"/>
+  <rect x="0" y="68" width="960" height="460" fill="url(#grid)" opacity=".78"/>
+  <g fill="#e9e4d4" stroke="#c5c8b8" stroke-width="2">
+    <path d="m97 174 21-21 42-9 17 14 38-8 17 10 27-4 22 18-3 20-25 9-8 22-22 9-10 28-20 9-6 25-17 9-8 34-18-2-11-28-18-10-2-23-20-17-9-33-16-17z"/>
+    <path d="m262 330 22 8 19 23 5 34-12 30-6 37-19 30-10-22-2-33-12-31 1-28-10-20z"/>
+    <path d="m420 174 19-11 35 4 23-13 27 7 19-6 22 14 28-7 26 15 22-2 12 14-14 15-33 2-11 18-25 3-10 24-23 2-3 20-25 10-12-15-23 1-15-18-28-4-19-21-20-4-6-18z"/>
+    <path d="m476 277 22-4 24 12 15 25-2 31-12 24-10 37-21 29-14-13-8-35-14-21-2-32 10-22z"/>
+    <path d="m642 180 29-13 28 5 13 12 32-6 31 13 31-4 30 16-7 19-29 8-12 25-22 3-11 25-26 9-10 29-23 3-18-24-17-2-10-28-24-15-16-33-18-17z"/>
+    <path d="m758 369 24-9 26 9 12 22-8 24-21 14-26-11-15-21z"/>
+  </g>
+  <g fill="#e4572e" fill-opacity=".72" stroke="#fff" stroke-width="3">
+    <circle cx="173" cy="206" r="12"/><circle cx="198" cy="218" r="8"/><circle cx="220" cy="202" r="6"/>
+    <circle cx="519" cy="229" r="10"/><circle cx="540" cy="245" r="7"/><circle cx="492" cy="242" r="6"/>
+    <circle cx="738" cy="245" r="11"/><circle cx="763" cy="267" r="7"/><circle cx="711" cy="261" r="6"/>
+    <circle cx="546" cy="343" r="8"/><circle cx="573" cy="334" r="6"/><circle cx="694" cy="202" r="6"/>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="24" y="88" width="194" height="104" rx="12" fill="#fff"/>
+    <text x="42" y="116" fill="#10283f" font-family="system-ui,sans-serif" font-size="13" font-weight="700">EVENT SUMMARY</text>
+    <text x="42" y="145" fill="#526575" font-family="system-ui,sans-serif" font-size="12">Raw records</text>
+    <text x="184" y="145" text-anchor="end" fill="#172b3a" font-family="system-ui,sans-serif" font-size="12">—</text>
+    <text x="42" y="168" fill="#526575" font-family="system-ui,sans-serif" font-size="12">Loaded · Dropped</text>
+    <text x="184" y="168" text-anchor="end" fill="#172b3a" font-family="system-ui,sans-serif" font-size="12">— · —</text>
+  </g>
+  <rect x="24" y="489" width="202" height="25" rx="6" fill="#10283f" fill-opacity=".88"/>
+  <text x="36" y="506" fill="#fff" font-family="system-ui,sans-serif" font-size="11" font-weight="600">ILLUSTRATIVE PROJECT PREVIEW</text>
+  <rect x="0" y="528" width="960" height="72" fill="#fff"/>
+  <path d="M0 528h960" stroke="#dce5eb"/>
+  <text x="31" y="560" fill="#172b3a" font-family="system-ui,sans-serif" font-size="12" font-weight="700">DEPTH</text>
+  <circle cx="117" cy="556" r="7" fill="#e4572e"/><text x="131" y="560" fill="#526575" font-family="system-ui,sans-serif" font-size="12">Shallow · &lt;70 km</text>
+  <circle cx="302" cy="556" r="7" fill="#d99a00"/><text x="316" y="560" fill="#526575" font-family="system-ui,sans-serif" font-size="12">Intermediate · 70–300 km</text>
+  <circle cx="555" cy="556" r="7" fill="#2b59c3"/><text x="569" y="560" fill="#526575" font-family="system-ui,sans-serif" font-size="12">Deep · &gt;300 km</text>
+</svg>
